@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đếm Ngược - Album Kỷ Niệm 10 Năm</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <!-- Custom CSS -->
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(
+          135deg,
+          #ff6b9d 0%,
+          #ff8fab 25%,
+          #ffa8cc 50%,
+          #ffb3d9 75%,
+          #ffc8e6 100%
+        );
+        background-attachment: fixed;
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .countdown-container {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 3rem;
+        border-radius: 30px;
+        box-shadow: 0 20px 60px rgba(233, 30, 99, 0.3);
+        backdrop-filter: blur(15px);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        max-width: 600px;
+        width: 90%;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .countdown-container::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(45deg, #e91e63, #ff6b9d, #ffa8cc, #ffc8e6);
+        border-radius: 32px;
+        z-index: -1;
+        animation: borderGlow 3s ease-in-out infinite alternate;
+      }
+
+      @keyframes borderGlow {
+        from {
+          opacity: 0.5;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .title {
+        color: #e91e63;
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .subtitle {
+        color: #666;
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        line-height: 1.6;
+      }
+
+      .countdown-timer {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin: 2rem 0;
+        flex-wrap: wrap;
+      }
+
+      .time-unit {
+        background: linear-gradient(135deg, #e91e63, #ff6b9d);
+        color: white;
+        padding: 1.5rem;
+        border-radius: 15px;
+        min-width: 100px;
+        box-shadow: 0 8px 25px rgba(233, 30, 99, 0.3);
+        transition: transform 0.3s ease;
+      }
+
+      .time-unit:hover {
+        transform: translateY(-5px);
+      }
+
+      .time-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        display: block;
+        line-height: 1;
+      }
+
+      .time-label {
+        font-size: 0.9rem;
+        opacity: 0.9;
+        text-transform: uppercase;
+        margin-top: 0.5rem;
+      }
+
+      .hearts {
+        font-size: 1.5rem;
+        color: #e91e63;
+        margin: 1rem 0;
+        animation: heartbeat 2s ease-in-out infinite;
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+      .message {
+        color: #555;
+        font-size: 1.1rem;
+        font-style: italic;
+        margin-top: 2rem;
+      }
+
+      .floating-heart {
+        position: fixed;
+        pointer-events: none;
+        z-index: 1000;
+        animation: floatUp 4s linear infinite;
+      }
+
+      @keyframes floatUp {
+        from {
+          opacity: 1;
+          transform: translateY(0px);
+        }
+        to {
+          opacity: 0;
+          transform: translateY(-100px);
+        }
+      }
+
+      .unlock-message {
+        display: none;
+        background: linear-gradient(135deg, #4caf50, #8bc34a);
+        color: white;
+        padding: 2rem;
+        border-radius: 20px;
+        margin-top: 2rem;
+        box-shadow: 0 10px 30px rgba(76, 175, 80, 0.3);
+      }
+
+      .unlock-message.show {
+        display: block;
+        animation: bounceIn 1s ease-out;
+      }
+
+      @keyframes bounceIn {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        50% {
+          transform: scale(1.1);
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .enter-button {
+        background: linear-gradient(135deg, #4caf50, #8bc34a);
+        border: none;
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+      }
+
+      .enter-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(76, 175, 80, 0.6);
+        color: white;
+      }
+
+      @media (max-width: 768px) {
+        .title {
+          font-size: 2rem;
+        }
+
+        .countdown-timer {
+          gap: 1rem;
+        }
+
+        .time-unit {
+          min-width: 80px;
+          padding: 1rem;
+        }
+
+        .time-number {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="countdown-container">
+      <div class="title">
+        <i class="fas fa-heart"></i>
+        Album Kỷ Niệm 10 Năm
+        <i class="fas fa-heart"></i>
+      </div>
+
+      <div class="subtitle">
+        Những khoảnh khắc đẹp nhất sẽ được mở khóa vào<br />
+        <strong>0:00 ngày 24 tháng 8 năm 2025</strong>
+      </div>
+
+      <div class="countdown-timer" id="countdown">
+        <div class="time-unit">
+          <span class="time-number" id="days">00</span>
+          <div class="time-label">Ngày</div>
+        </div>
+        <div class="time-unit">
+          <span class="time-number" id="hours">00</span>
+          <div class="time-label">Giờ</div>
+        </div>
+        <div class="time-unit">
+          <span class="time-number" id="minutes">00</span>
+          <div class="time-label">Phút</div>
+        </div>
+        <div class="time-unit">
+          <span class="time-number" id="seconds">00</span>
+          <div class="time-label">Giây</div>
+        </div>
+      </div>
+
+      <div class="hearts">💕 ✨ 💖 ✨ 💕</div>
+
+      <div class="message">
+        Thời gian trôi qua, nhưng tình yêu chúng ta mãi mãi bền vững.<br />
+        Hãy cùng đếm ngược đến khoảnh khắc đặc biệt này...
+      </div>
+
+      <div class="unlock-message" id="unlockMessage">
+        <h3><i class="fas fa-unlock"></i> Chúc Mừng!</h3>
+        <p>Đã đến lúc mở khóa những kỷ niệm đẹp nhất của chúng ta!</p>
+        <a href="gallery.html" class="enter-button">
+          <i class="fas fa-images"></i> Xem Album Kỷ Niệm
+        </a>
+      </div>
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+      $(document).ready(function () {
+        // Set target date: August 24, 2025, 00:00:00
+        const targetDate = new Date("2025-08-24T00:00:00").getTime();
+
+        // Create floating hearts
+        function createFloatingHeart() {
+          const hearts = ["💕", "💖", "💗", "💝", "🌸", "✨"];
+          const heart = $(
+            '<div class="floating-heart">' +
+              hearts[Math.floor(Math.random() * hearts.length)] +
+              "</div>"
+          );
+
+          heart.css({
+            left: Math.random() * window.innerWidth + "px",
+            top: window.innerHeight + 20 + "px",
+            fontSize: Math.random() * 15 + 15 + "px",
+            color: "#e91e63",
+          });
+
+          $("body").append(heart);
+
+          setTimeout(() => heart.remove(), 4000);
+        }
+
+        // Create hearts periodically
+        setInterval(createFloatingHeart, 2000);
+
+        // Countdown function
+        function updateCountdown() {
+          const now = new Date().getTime();
+          const distance = targetDate - now;
+
+          if (distance < 0) {
+            // Time's up! Show unlock message
+            $("#countdown").hide();
+            $("#unlockMessage").addClass("show");
+            $(".message").html(
+              '<strong style="color: #4CAF50;">🎉 Thời gian đã đến! Album kỷ niệm đã được mở khóa! 🎉</strong>'
+            );
+
+            // Create celebration hearts
+            for (let i = 0; i < 10; i++) {
+              setTimeout(() => createFloatingHeart(), i * 200);
+            }
+
+            return;
+          }
+
+          // Calculate time units
+          const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+          const hours = Math.floor(
+            (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+          );
+          const minutes = Math.floor(
+            (distance % (1000 * 60 * 60)) / (1000 * 60)
+          );
+          const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+          // Update display
+          $("#days").text(days.toString().padStart(2, "0"));
+          $("#hours").text(hours.toString().padStart(2, "0"));
+          $("#minutes").text(minutes.toString().padStart(2, "0"));
+          $("#seconds").text(seconds.toString().padStart(2, "0"));
+        }
+
+        // Update countdown immediately
+        updateCountdown();
+
+        // Update every second
+        setInterval(updateCountdown, 1000);
+
+        // Add click effect to hearts
+        $(".hearts").click(function () {
+          for (let i = 0; i < 5; i++) {
+            setTimeout(() => createFloatingHeart(), i * 100);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
